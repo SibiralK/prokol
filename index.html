@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пирсинг и имплантация зубов — интерактивная учебная модель</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#fff; --ink:#1d2b3a; --muted:#53657a; --line:#d5dee8;
+  --brand:#1f6f8b; --brand-d:#154c60; --ok:#17794a; --okbg:#e6f5ec; --bad:#a3262a; --badbg:#fdeaea;
+  --warn:#7a5a00; --warnbg:#fff4d6; --accent:#e76f1c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:12px}
+header.top{background:linear-gradient(135deg,#154c60,#1f6f8b);color:#fff;border-radius:16px;padding:18px 18px 16px}
+header.top h1{margin:0 0 6px;font-size:1.55rem;line-height:1.2}
+header.top p{margin:4px 0;font-size:1rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:.88rem}
+.safety{margin:12px 0;background:var(--warnbg);border:2px solid #e0b93c;border-radius:12px;padding:10px 14px;color:#4d3a00;font-size:.97rem}
+.legend{font-size:.9rem;color:var(--muted);margin:6px 2px 10px}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.tag.src{background:#dff0fa;color:#0b4a6a;border:1px solid #9cc9e3}
+.tag.add{background:#f1e8fb;color:#52307a;border:1px solid #c9b3e6}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+nav.tabs button{flex:1 1 150px;min-height:48px;border:2px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:.93rem;font-weight:600;color:var(--ink);cursor:pointer;padding:6px 10px;text-align:left}
+nav.tabs button[aria-selected="true"]{border-color:var(--brand);background:#e5f2f7;color:var(--brand-d)}
+nav.tabs button .st{float:right;font-weight:700;color:var(--ok)}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+section.panel h2{margin:0 0 6px;font-size:1.3rem}
+h3{margin:14px 0 6px;font-size:1.08rem}
+.goal{color:var(--muted);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:880px){.grid.two{grid-template-columns:1.15fr 1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.box.locked{opacity:.55}
+.scene{width:100%;height:auto;display:block;background:#eef5fa;border:1px solid var(--line);border-radius:12px}
+.btn{min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--brand-d)}
+.btn.sec{background:#fff;color:var(--brand-d)}
+.btn.sec:hover:not(:disabled){background:#e5f2f7}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:8px 12px 10px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 8px;border-radius:10px;cursor:pointer}
+label.opt:hover{background:#eef5fa}
+label.opt input{margin-top:6px;width:20px;height:20px;flex:none}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.97rem}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);border:1px solid #8cd0a8;color:#0f5133}
+.fb.bad{background:var(--badbg);border:1px solid #e3a2a4;color:#7a1c1f}
+.fb.warn{background:var(--warnbg);border:1px solid #e0b93c;color:#4d3a00}
+.note{font-size:.92rem;color:var(--muted)}
+.obs{background:#f2f8fb;border-left:5px solid var(--brand);border-radius:8px;padding:8px 12px;margin:8px 0}
+.why{background:#f6f1fc;border-left:5px solid #7b4fb0;border-radius:8px;padding:8px 12px;margin:8px 0}
+.obs b,.why b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+input[type=range]{width:100%;height:36px;accent-color:var(--brand)}
+.cases{display:flex;flex-wrap:wrap;gap:6px}
+.cases button{min-width:48px;min-height:48px}
+.cases button[aria-pressed="true"]{outline:3px solid #ffb703}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{margin:8px 0}
+.bar{height:16px;background:#e6edf3;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.prog{font-weight:700;color:var(--brand-d)}
+.evt{border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.evt .opts{display:grid;gap:8px;margin:8px 0}
+.evt .opts button{text-align:left;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.evt .opts button:hover:not(:disabled){border-color:var(--brand);background:#eef5fa}
+.evt .opts button:disabled{cursor:default}
+.evt .opts button.picked-ok{border-color:var(--ok);background:var(--okbg)}
+.evt .opts button.picked-bad{border-color:var(--bad);background:var(--badbg)}
+.res li{margin:6px 0}
+table.tbl{border-collapse:collapse;width:100%;font-size:.95rem}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.fx,#m1-crown,#m1-infl,.os{transition:opacity .4s,stroke-dasharray .5s,transform .5s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0 30px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:420px){body{font-size:16px}header.top h1{font-size:1.3rem}.wrap{padding:8px}section.panel{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Пирсинг и имплантация зубов: как организм заживляет вмешательство</h1>
+  <p>Интерактивная учебная модель по двум памяткам: «Имплантация зуба» и «Пирсинг».</p>
+  <div class="meta">
+    <span class="chip">Биология / здоровье человека</span>
+    <span class="chip">ориентировочно 8–9 класс</span>
+    <span class="chip">≈ 25–35 минут</span>
+  </div>
+  <p style="margin-top:10px"><b>Цель:</b> объяснить, какие условия нужны до вмешательства, как идёт заживление и какие последствия возникают при нарушении правил ухода и гигиены.</p>
+</header>
+
+<div class="safety" role="note"><b>Важно.</b> Это учебная модель, а не инструкция. Прокол и имплантацию выполняют только квалифицированные специалисты в стерильных условиях; решение принимается вместе с родителями и врачом. Модель не заменяет консультацию врача.</div>
+<p class="legend"><span class="tag src">памятка</span> — информация из исходных памяток. <span class="tag add">пояснение</span> — общепринятое пояснение, добавленное для понимания.</p>
+
+<nav class="tabs" role="tablist" aria-label="Разделы модели" id="tabs"></nav>
+
+<!-- 1 -->
+<section class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+  <h2>1. Имплантация: от установки до остеоинтеграции</h2>
+  <p class="goal">Задача: понять, что происходит после установки искусственного корня и сколько времени это занимает.</p>
+  <p><span class="tag src">памятка</span>Имплантация зуба — восстановление утраченного зуба с помощью искусственного корня (чаще всего титанового штифта), который вживляют в кость челюсти и фиксируют на нём коронку или протез. Заживление: быстрое заживление мягких тканей и длительная остеоинтеграция (срастание имплантата с костью); общие сроки обычно 3–6 месяцев.</p>
+  <div class="grid two">
+    <div>
+      <div id="m1-scene"></div>
+      <div id="m1-timeline" style="margin-top:10px"></div>
+      <p class="note">Схема условная, не в масштабе. Положение отметок на шкале времени — качественная модель, а не измерение: из памятки взяты только «быстро» для мягких тканей и «3–6 месяцев» в целом.</p>
+    </div>
+    <div>
+      <div class="box" id="m1-s1">
+        <h3 style="margin-top:0">Шаг 1. Предсказание</h3>
+        <fieldset><legend>Что, по-вашему, длится дольше?</legend>
+          <label class="opt"><input type="radio" name="m1pred" value="0"><span>Заживление мягких тканей (десны)</span></label>
+          <label class="opt"><input type="radio" name="m1pred" value="1"><span>Срастание имплантата с костью (остеоинтеграция)</span></label>
+          <label class="opt"><input type="radio" name="m1pred" value="2"><span>Оба процесса занимают одинаковое время</span></label>
+        </fieldset>
+        <button class="btn" id="m1-predbtn" type="button">Зафиксировать прогноз</button>
+        <div class="fb" id="m1-predfb" role="status" aria-live="polite"></div>
+      </div>
+      <div class="box locked" id="m1-s2" style="margin-top:10px">
+        <h3 style="margin-top:0">Шаг 2. Модель</h3>
+        <div class="row">
+          <button class="btn" id="m1-place" type="button" disabled>Вживить искусственный корень в кость</button>
+        </div>
+        <label for="m1-month"><b>Время после имплантации: <span id="m1-monthout">0 мес</span></b></label>
+        <input type="range" id="m1-month" min="0" max="6" step="1" value="0" disabled aria-describedby="m1-hint">
+        <div class="note" id="m1-hint">Сначала вживите корень, затем двигайте ползунок от 0 до 6 месяцев.</div>
+        <div class="row"><button class="btn sec" id="m1-crown-btn" type="button" disabled>Закрепить коронку на корне</button></div>
+        <div class="obs"><b>Что видно</b><span id="m1-obs">Зуб утрачен: на месте корня только пунктир.</span></div>
+        <div class="why"><b>Почему так</b><span id="m1-why">Искусственный корень нужен, чтобы коронка опиралась на кость челюсти.</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="m1-checks" hidden>
+    <h3>Проверка понимания</h3>
+    <div id="m1-q"></div>
+  </div>
+  <div class="row"><button class="btn sec" id="m1-reset" type="button">Сбросить этот раздел</button></div>
+</section>
+
+<!-- 2 -->
+<section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+  <h2>2. Условия для имплантации: оцените пациента</h2>
+  <p class="goal">Задача: по описанию пациента определить, какие из четырёх условий выполняются, и выбрать, что делать дальше.</p>
+  <div class="box"><span class="tag src">памятка</span><b>Условия:</b>
+    <ol style="margin:6px 0 0 18px;padding:0">
+      <li><b>Состояние кости и десны:</b> хватает высоты и ширины кости для надёжной фиксации (если кости мало, сначала костная пластика или синус-лифтинг).</li>
+      <li><b>Санация полости рта:</b> вылечены кариес, пульпит, периодонтит и воспаления дёсен, проведён профессиональный уход.</li>
+      <li><b>Общее здоровье:</b> хронические заболевания (например, диабет или болезни сердца) в стойкой ремиссии, нет тяжёлых нарушений свёртываемости крови.</li>
+      <li><b>Готовность к уходу и ограничениям:</b> гигиена, отказ от вредных привычек хотя бы на период приживления (курение и алкоголь повышают риск отторжения).</li>
+    </ol>
+  </div>
+  <h3>Выберите пациента (решено: <span id="m2-count">0</span> из 5)</h3>
+  <div class="cases" id="m2-cases"></div>
+  <div id="m2-case" class="box" style="margin-top:10px"></div>
+  <div class="row"><button class="btn sec" id="m2-reset" type="button">Сбросить этот раздел</button></div>
+  <p class="note">Это учебные условные описания. В реальности решение принимает врач после обследования.</p>
+</section>
+
+<!-- 3 -->
+<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+  <h2>3. Пирсинг: материал, уход и сроки заживления</h2>
+  <p class="goal">Задача: выбрать условия, затем пройти 7 жизненных ситуаций периода заживления и посмотреть последствия своих решений.</p>
+  <p><span class="tag src">памятка</span>Пирсинг — прокол кожи или хряща для ношения украшений, а также сам процесс или полученное отверстие. Условия: биосовместимые материалы, гигиена, защита прокола от механической травмы. Сроки заживления: мочка ~6–8 недель, хрящ ~6–12 месяцев.</p>
+  <div class="grid two">
+    <div>
+      <svg id="ear-svg" class="scene" viewBox="0 0 360 420" role="img" aria-labelledby="ear-t ear-d">
+        <title id="ear-t">Схема уха с местом прокола</title>
+        <desc id="ear-d">Схематичное ухо: внизу мочка, в верхней части ушной хрящ. Отмечено выбранное место прокола и его состояние.</desc>
+        <defs>
+          <radialGradient id="ear-red"><stop offset="0" stop-color="#d62839" stop-opacity=".75"/><stop offset="1" stop-color="#d62839" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M180 40 C90 40 70 140 100 220 C115 260 120 290 135 330 C150 375 200 385 215 345 C225 315 230 290 250 255 C300 190 290 40 180 40 Z" fill="#f6cfae" stroke="#b9805a" stroke-width="4"/>
+        <path d="M175 85 C120 90 115 170 140 215 C155 245 190 240 210 200 C235 150 225 85 175 85 Z" fill="#efb995" stroke="#b9805a" stroke-width="3"/>
+        <text x="215" y="372" font-size="20" font-weight="700" fill="#1d2b3a">мочка</text>
+        <text x="130" y="24" font-size="20" font-weight="700" fill="#1d2b3a">хрящ (верх уха)</text>
+        <g id="ear-targets">
+          <circle id="ear-t-lobe" cx="175" cy="350" r="15" fill="none" stroke="#1f6f8b" stroke-width="3" stroke-dasharray="5 4"/>
+          <circle id="ear-t-cart" cx="95" cy="100" r="15" fill="none" stroke="#1f6f8b" stroke-width="3" stroke-dasharray="5 4"/>
+        </g>
+        <g id="ear-hole" transform="translate(175 350)" opacity="0">
+          <circle class="fx" id="fx-halo" r="34" fill="url(#ear-red)" opacity="0"/>
+          <ellipse class="fx" id="fx-scar" rx="19" ry="7" transform="rotate(-25)" fill="#c9667a" stroke="#8c3a4c" stroke-width="2" opacity="0"/>
+          <g class="fx" id="fx-rash" opacity="0" fill="#c1121f"><circle cx="-24" cy="-4" r="3"/><circle cx="-17" cy="-18" r="3"/><circle cx="0" cy="-25" r="3"/><circle cx="17" cy="-18" r="3"/><circle cx="24" cy="-2" r="3"/><circle cx="17" cy="16" r="3"/><circle cx="-18" cy="16" r="3"/><circle cx="2" cy="26" r="3"/></g>
+          <g class="fx" id="fx-pus" opacity="0" fill="#f2d33a" stroke="#a88a00" stroke-width="1.5"><circle cx="12" cy="14" r="5"/><circle cx="-10" cy="19" r="4"/><circle cx="2" cy="25" r="3.5"/></g>
+          <path class="fx" id="fx-slit" d="M0 6 L2 24 L-2 38" fill="none" stroke="#7a0f10" stroke-width="3" opacity="0"/>
+          <g id="ear-jewel" style="transition:transform .5s">
+            <circle r="11" fill="none" stroke="#c9a227" stroke-width="4"/>
+            <circle cx="0" cy="11" r="4" fill="#e9c646" stroke="#8a6d0a" stroke-width="1.5"/>
+          </g>
+        </g>
+      </svg>
+      <p class="note" id="ear-cap">Выберите место прокола справа — оно появится на схеме.</p>
+      <svg id="tissue-svg" class="scene" viewBox="0 0 360 190" role="img" aria-labelledby="ts-t ts-d" style="margin-top:8px">
+        <title id="ts-t">Схема слоёв мочки и хряща</title>
+        <desc id="ts-d">Слева разрез мочки: кожа и мягкая ткань. Справа разрез верхней части уха: кожа и хрящ.</desc>
+        <g transform="translate(15 20)">
+          <rect x="0" y="0" width="150" height="22" fill="#f3b98b" stroke="#b9805a"/>
+          <rect x="0" y="22" width="150" height="52" fill="#fbe7a1" stroke="#b9805a"/>
+          <rect x="0" y="74" width="150" height="22" fill="#f3b98b" stroke="#b9805a"/>
+          <rect x="106" y="-6" width="14" height="108" fill="#eef5fa" stroke="#7d8d9c" stroke-dasharray="4 3"/>
+          <text x="6" y="16" font-size="15" fill="#1d2b3a">кожа</text>
+          <text x="6" y="54" font-size="15" fill="#1d2b3a">мягкая ткань</text>
+          <text x="75" y="126" font-size="17" font-weight="700" text-anchor="middle" fill="#1d2b3a">мочка</text>
+        </g>
+        <g transform="translate(195 20)">
+          <rect x="0" y="0" width="150" height="22" fill="#f3b98b" stroke="#b9805a"/>
+          <rect x="0" y="22" width="150" height="52" fill="#a9cdea" stroke="#4a7ea8"/>
+          <rect x="0" y="74" width="150" height="22" fill="#f3b98b" stroke="#b9805a"/>
+          <rect x="106" y="-6" width="14" height="108" fill="#eef5fa" stroke="#7d8d9c" stroke-dasharray="4 3"/>
+          <text x="6" y="16" font-size="15" fill="#1d2b3a">кожа</text>
+          <text x="6" y="54" font-size="15" fill="#1d2b3a">хрящ</text>
+          <text x="75" y="126" font-size="17" font-weight="700" text-anchor="middle" fill="#1d2b3a">верх уха</text>
+        </g>
+        <text x="180" y="170" font-size="14" text-anchor="middle" fill="#53657a">пунктир — канал прокола (схема)</text>
+      </svg>
+      <p class="note"><span class="tag add">пояснение</span>В мочке нет хряща: это кожа и мягкая ткань. Хрящ обычно хуже снабжается кровью, поэтому его ткани восстанавливаются дольше — это согласуется со сроками из памятки.</p>
+    </div>
+    <div>
+      <div class="box" id="m3-setup">
+        <h3 style="margin-top:0">Шаг 1. Условия и прогноз</h3>
+        <fieldset><legend>Прогноз: что заживает дольше?</legend>
+          <label class="opt"><input type="radio" name="m3pred" value="0"><span>Прокол мочки</span></label>
+          <label class="opt"><input type="radio" name="m3pred" value="1"><span>Прокол хряща</span></label>
+          <label class="opt"><input type="radio" name="m3pred" value="2"><span>Одинаково</span></label>
+        </fieldset>
+        <fieldset><legend>Место прокола</legend>
+          <label class="opt"><input type="radio" name="m3place" value="lobe"><span>Мочка</span></label>
+          <label class="opt"><input type="radio" name="m3place" value="cart"><span>Хрящ (верх уха)</span></label>
+        </fieldset>
+        <fieldset><legend>Материал украшения</legend>
+          <label class="opt"><input type="radio" name="m3mat" value="bio"><span>Биосовместимый материал</span></label>
+          <label class="opt"><input type="radio" name="m3mat" value="ni"><span>Дешёвая бижутерия с никелем</span></label>
+        </fieldset>
+        <fieldset><legend>Оборудование</legend>
+          <label class="opt"><input type="radio" name="m3eq" value="ster"><span>Стерильное, в профессиональных условиях</span></label>
+          <label class="opt"><input type="radio" name="m3eq" value="non"><span>Нестерильное</span></label>
+        </fieldset>
+        <button class="btn" id="m3-start" type="button" disabled>Начать период заживления</button>
+        <div class="note" id="m3-startnote">Сделайте выбор во всех четырёх группах. Небезопасные варианты нужны, чтобы увидеть последствия на модели, а не как совет.</div>
+      </div>
+      <div class="box" id="m3-play" hidden style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="row"><button class="btn sec" id="m3-reset" type="button">Сбросить этот раздел</button></div>
+</section>
+
+<!-- 4 -->
+<section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+  <h2>4. Что будет, если нарушить условия имплантации</h2>
+  <p class="goal">Задача: включайте нарушения и наблюдайте, какие последствия из памятки становятся вероятнее.</p>
+  <div class="grid two">
+    <div>
+      <div id="rk-scene"></div>
+      <p class="note">Схематично. Тёмные участки у шейки — потеря костной ткани, жёлтое — абсцесс и свищ, наклон — расшатывание имплантата.</p>
+    </div>
+    <div>
+      <div class="box">
+        <h3 style="margin-top:0">Нарушения (включайте любые)</h3>
+        <div id="rk-toggles"></div>
+        <h3>Уровень риска последствий</h3>
+        <ul class="bars" id="rk-bars"></ul>
+        <p class="note"><span class="tag add">пояснение</span>Модель качественная: это не проценты и не прогноз для реального человека. Память прямо связывает с риском отторжения только курение и алкоголь; остальные связи «нарушение → последствие» упрощены и общеприняты.</p>
+      </div>
+    </div>
+  </div>
+  <div class="obs"><b>Что видно</b><span id="rk-obs">Пока нарушений нет: все риски на низком уровне.</span></div>
+  <div class="box" style="margin-top:8px"><span class="tag src">памятка</span><b>Последствия при несоблюдении условий:</b>
+    <ul id="rk-list" style="margin:6px 0 0 18px;padding:0"></ul></div>
+  <div id="rk-checks" hidden><h3>Проверка понимания</h3><div id="rk-q"></div></div>
+  <p class="note" id="rk-lockmsg">Включите хотя бы два разных нарушения, чтобы открылись вопросы.</p>
+  <div class="row"><button class="btn sec" id="rk-reset" type="button">Сбросить этот раздел</button></div>
+</section>
+
+<!-- 5 -->
+<section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+  <h2>5. Квиз и вывод</h2>
+  <p class="goal">10 вопросов по двум памяткам. При ошибке даётся подсказка, можно ответить снова; в счёт идут ответы с первой попытки.</p>
+  <p class="prog" id="qz-prog"></p>
+  <div id="qz-box"></div>
+  <div id="qz-final" hidden></div>
+  <div class="row"><button class="btn sec" id="qz-reset" type="button">Сбросить этот раздел</button></div>
+</section>
+
+<!-- 6 -->
+<section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+  <h2>Итоги</h2>
+  <div id="res-box"></div>
+</section>
+
+<details class="panel">
+  <summary>Для учителя: цели, источники, ограничения модели</summary>
+  <p><b>Допущение:</b> в памятках не указаны предмет и класс. Модель рассчитана на биологию / здоровье человека, ~8–9 класс.</p>
+  <p><b>Критерии успеха:</b> ученик (1) называет два этапа заживления после имплантации и общий срок; (2) сопоставляет описание пациента с четырьмя условиями; (3) называет правила ухода за проколом и сроки заживления мочки и хряща; (4) связывает нарушения с последствиями; (5) формулирует вывод.</p>
+  <p><b>Из памяток:</b> определения; четыре условия имплантации; два этапа заживления и срок 3–6 месяцев; перечни последствий; правила ухода за проколом (мыть руки, промывание 0,9% NaCl или хлоргексидином 2 раза в день без спирта и перекиси, не крутить и не снимать, не трогать и не давать трогать, чистая наволочка, после душа промокнуть стерильной салфеткой, избегать бассейна и водоёмов); сроки: мочка ~6–8 недель, хрящ ~6–12 месяцев.</p>
+  <p><b>Добавлено как пояснение:</b> в мочке нет хряща; связи «нарушение → последствие» в разделе 4 (кроме курения и алкоголя → отторжение); сценарные описания пациентов и ситуаций; подсказки «обратитесь к врачу».</p>
+  <p><b>Ограничения:</b> модель качественная. Шкала 0–6 месяцев условна: из памятки взяты только «быстро» для мягких тканей и «3–6 месяцев» в целом; точные сроки реальных этапов определяет врач. Этапы хирургического вмешательства и прокола не показываются — модель про условия, заживление, уход и риски. Модель не заменяет медицинскую консультацию.</p>
+  <p><b>Как запускать:</b> откройте index.html в браузере; интернет не нужен. Один файл, без внешних библиотек.</p>
+</details>
+
+<div class="foot">
+  <span class="note">Учебная модель. Не руководство к действию.</span>
+  <button class="btn sec" id="reset-all" type="button">Сбросить всё и начать заново</button>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ---------- utilities ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+function h(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(k==='class') e.className=v;
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2),v);
+    else if(v===true) e.setAttribute(k,'');
+    else if(v!==false && v!=null) e.setAttribute(k,v);
+  }
+  kids.flat().forEach(c=>{ if(c==null||c===false) return; e.append(c.nodeType?c:document.createTextNode(c)); });
+  return e;
+}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let uid=0;
+
+/* ---------- reusable question widget ---------- */
+function Question(q, onSolved){
+  const id='q'+(++uid);
+  const fb=h('div',{class:'fb',role:'status','aria-live':'polite'});
+  const btn=h('button',{class:'btn',type:'button'},'Проверить');
+  const inputs=[];
+  const fs=h('fieldset',{},h('legend',{},q.text),
+    q.options.map((o,i)=>{const inp=h('input',{type:'radio',name:id,value:String(i)});inputs.push(inp);return h('label',{class:'opt'},inp,h('span',{},o));}),
+    h('div',{class:'row'},btn), fb);
+  let attempts=0, solved=false;
+  btn.addEventListener('click',()=>{
+    if(solved) return;
+    const sel=inputs.find(i=>i.checked);
+    if(!sel){fb.className='fb warn';fb.textContent='Сначала выберите вариант ответа.';return;}
+    attempts++;
+    if(+sel.value===q.correct){
+      solved=true; inputs.forEach(i=>i.disabled=true); btn.disabled=true;
+      fb.className='fb ok'; fb.textContent='✓ Верно. '+q.explain;
+      if(onSolved) onSolved(attempts===1);
+    } else {
+      fb.className='fb bad'; fb.textContent='✗ Пока не так. Подсказка: '+q.hint+' Выберите другой вариант и проверьте снова.';
+    }
+  });
+  return fs;
+}
+
+/* ---------- done / tabs ---------- */
+const TABS=['1. Имплантация','2. Условия','3. Пирсинг','4. Риски','5. Квиз','Итоги'];
+const done=[false,false,false,false,false];
+let current=0;
+const tabsEl=$('#tabs');
+TABS.forEach((t,i)=>{
+  const b=h('button',{role:'tab',id:'tab-'+i,'aria-controls':'panel-'+i,type:'button'},t,h('span',{class:'st','aria-hidden':'true'}));
+  b.addEventListener('click',()=>showTab(i));
+  b.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;showTab(n);$('#tab-'+n).focus();}
+  });
+  tabsEl.append(b);
+});
+function showTab(i){
+  current=i;
+  TABS.forEach((_,k)=>{
+    $('#panel-'+k).hidden = k!==i;
+    const b=$('#tab-'+k); b.setAttribute('aria-selected',k===i?'true':'false'); b.tabIndex=k===i?0:-1;
+  });
+  if(i===5) renderResults();
+}
+function setDone(i,v){
+  done[i]=v;
+  const st=$('#tab-'+i+' .st'); st.textContent=v?'✓ готово':'';
+  if(current===5) renderResults();
+}
+
+/* ---------- SVG: jaw ---------- */
+function jawSVG(p){
+  let threads='';
+  for(let y=206;y<=282;y+=12) threads+=`<path d="M300 ${y} L340 ${y-5}"/>`;
+  return `<svg id="${p}-svg" class="scene" viewBox="0 0 640 400" role="img" aria-labelledby="${p}-t ${p}-d">
+<title id="${p}-t">Схема участка челюсти в разрезе</title>
+<desc id="${p}-d">Кость челюсти, десна, два соседних зуба и место утраченного зуба, где может находиться титановый штифт с коронкой.</desc>
+<defs>
+ <pattern id="${p}-trab" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="#d2b57c"/><circle cx="10" cy="10" r="1.6" fill="#d2b57c"/></pattern>
+ <linearGradient id="${p}-ti" x1="0" x2="1"><stop offset="0" stop-color="#aab4bf"/><stop offset=".5" stop-color="#f1f3f6"/><stop offset="1" stop-color="#8e99a6"/></linearGradient>
+ <clipPath id="${p}-body"><path d="M300 176 H340 V270 Q340 292 320 292 Q300 292 300 270 Z"/></clipPath>
+</defs>
+<path d="M20 200 H620 V372 Q620 388 604 388 H36 Q20 388 20 372 Z" fill="#f6e7c8" stroke="#c9a66b" stroke-width="3"/>
+<path d="M20 200 H620 V372 Q620 388 604 388 H36 Q20 388 20 372 Z" fill="url(#${p}-trab)"/>
+<path d="M20 200 V152 Q20 138 36 138 H604 Q620 138 620 152 V200 Z" fill="#f2a3a8" stroke="#d27580" stroke-width="3"/>
+<g fill="#fff" stroke="#7c8a99" stroke-width="3">
+ <path d="M112 138 V84 Q112 58 156 58 Q200 58 200 84 V138 Q196 230 156 262 Q116 230 112 138 Z"/>
+ <path transform="translate(330 0)" d="M112 138 V84 Q112 58 156 58 Q200 58 200 84 V138 Q196 230 156 262 Q116 230 112 138 Z"/>
+</g>
+<g id="${p}-ghost"><path d="M280 138 V84 Q280 58 320 58 Q360 58 360 84 V138" fill="none" stroke="#8fa2b4" stroke-width="3" stroke-dasharray="6 6"/>
+ <rect x="298" y="168" width="44" height="126" rx="8" fill="none" stroke="#1f6f8b" stroke-width="3" stroke-dasharray="6 5"/></g>
+<ellipse id="${p}-infl" cx="320" cy="168" rx="62" ry="32" fill="#d62839" opacity="0" style="transition:opacity .4s"/>
+<g id="${p}-voids" opacity="0" style="transition:opacity .4s"><path d="M296 206 q-22 8 -18 34 q16 -4 22 -26 z" fill="#5a3a2a"/><path d="M344 206 q22 8 18 34 q-16 -4 -22 -26 z" fill="#5a3a2a"/></g>
+<g id="${p}-impl" style="transform-origin:320px 170px;transition:transform .5s" opacity="0">
+ <path d="M300 176 H340 V270 Q340 292 320 292 Q300 292 300 270 Z" fill="url(#${p}-ti)" stroke="#5d6b79" stroke-width="2"/>
+ <g clip-path="url(#${p}-body)" stroke="#6b7a89" stroke-width="2">${threads}</g>
+ <rect x="309" y="150" width="22" height="28" fill="#8b97a4" stroke="#5d6b79" stroke-width="2"/>
+ <path class="os" id="${p}-osL" pathLength="100" d="M320 292 Q300 292 300 270 V190" fill="none" stroke="#e76f1c" stroke-width="7" stroke-dasharray="0 100"/>
+ <path class="os" id="${p}-osR" pathLength="100" d="M320 292 Q340 292 340 270 V190" fill="none" stroke="#e76f1c" stroke-width="7" stroke-dasharray="0 100"/>
+</g>
+<g id="${p}-crown" opacity="0" style="transition:opacity .4s,transform .5s"><path d="M280 138 V84 Q280 58 320 58 Q360 58 360 84 V138 Z" fill="#fff" stroke="#7c8a99" stroke-width="3"/></g>
+<g id="${p}-abs" opacity="0" style="transition:opacity .4s"><ellipse cx="372" cy="182" rx="20" ry="15" fill="#f6d84c" stroke="#a88a00" stroke-width="2"/><path d="M372 168 Q378 154 370 140" fill="none" stroke="#a88a00" stroke-width="3"/></g>
+<g font-size="26" font-weight="700" fill="#1d2b3a" font-family="system-ui,Arial,sans-serif">
+ <text x="26" y="118">десна</text><path d="M60 126 V160" stroke="#1d2b3a" stroke-width="2"/>
+ <text x="30" y="360">кость челюсти</text>
+ <text x="436" y="40">соседний зуб</text>
+ <text id="${p}-lblcrown" x="262" y="36" opacity="0">коронка</text>
+ <g id="${p}-lblimpl" opacity="0"><text x="372" y="334">титановый штифт</text><path d="M342 288 L372 318" stroke="#1d2b3a" stroke-width="2"/></g>
+</g>
+</svg>`;
+}
+
+/* ---------- MODULE 1 ---------- */
+const M1={placed:false,month:0,maxMonth:0,crown:false,pred:null,predLocked:false,qSolved:0};
+$('#m1-scene').innerHTML=jawSVG('m1');
+$('#m1-timeline').innerHTML=`<svg id="m1-tl" class="scene" viewBox="0 0 640 170" role="img" aria-labelledby="tl-t tl-d">
+<title id="tl-t">Шкала времени после имплантации, 0–6 месяцев</title>
+<desc id="tl-d">Две полосы: быстрое заживление мягких тканей и длительная остеоинтеграция; выделен общий срок 3–6 месяцев.</desc>
+<rect x="40" y="8" width="93" height="24" rx="12" fill="#e6edf3" stroke="#9fb0c0"/>
+<rect id="tl-soft" x="40" y="8" width="0" height="24" rx="12" fill="#ee8da3"/>
+<text x="145" y="28" font-size="22" fill="#1d2b3a">мягкие ткани: быстро</text>
+<rect x="40" y="44" width="560" height="26" rx="13" fill="#e6edf3" stroke="#9fb0c0"/>
+<rect id="tl-osseo" x="40" y="44" width="0" height="26" rx="13" fill="#f4a261"/>
+<text x="52" y="64" font-size="22" fill="#1d2b3a">остеоинтеграция</text>
+<rect x="320" y="76" width="280" height="22" rx="4" fill="#cfe8d8" stroke="#79b595"/>
+<text x="460" y="93" font-size="20" text-anchor="middle" fill="#0f5133">общий срок: 3–6 мес</text>
+<line x1="40" y1="108" x2="600" y2="108" stroke="#1d2b3a" stroke-width="2"/>
+<g id="tl-ticks" font-size="22" text-anchor="middle" fill="#1d2b3a"></g>
+<text x="320" y="164" font-size="20" text-anchor="middle" fill="#53657a">время после имплантации, месяцы (условная шкала)</text>
+<g id="tl-mark"><line x1="0" y1="2" x2="0" y2="116" stroke="#154c60" stroke-width="3"/><circle cx="0" cy="108" r="7" fill="#154c60"/></g>
+</svg>`;
+(function(){
+  const g=$('#tl-ticks'); let s='';
+  for(let i=0;i<=6;i++){const x=40+i*560/6;s+=`<line x1="${x}" y1="108" x2="${x}" y2="116" stroke="#1d2b3a" stroke-width="2"/><text x="${x}" y="140">${i}</text>`;}
+  g.innerHTML=s;
+})();
+
+function m1Texts(){
+  let obs,why;
+  if(!M1.placed){
+    obs='Зуб утрачен: на месте корня только пунктир.';
+    why='Искусственный корень нужен, чтобы коронка опиралась на кость челюсти.';
+  } else if(M1.month===0){
+    obs='Титановый штифт установлен в кость. Десна вокруг него ещё воспалена (красная зона), оранжевой линии контакта с костью пока нет.';
+    why='Сразу после вмешательства ткани повреждены; имплантат держится только механически. Дальше идут два процесса заживления.';
+  } else if(M1.month<3){
+    obs='Покраснение десны исчезло — мягкие ткани зажили. Оранжевая линия контакта кость–имплантат растёт, но ещё неполная.';
+    why='Мягкие ткани заживают быстро, а остеоинтеграция (срастание с костью) — длительный процесс; он ещё идёт.';
+  } else if(M1.month<6){
+    obs='Мы в окне 3–6 месяцев. Контакт имплантата с костью почти полный, но шкала показывает, что процесс ещё не закончен.';
+    why='По памятке общие сроки заживления обычно 3–6 месяцев; у разных людей они различаются, их определяет врач.';
+  } else {
+    obs='Контакт кости с имплантатом полный (на модели): остеоинтеграция завершена.';
+    why='Имплантат срастается с костью, поэтому может служить опорой для коронки или протеза.';
+  }
+  if(M1.crown) obs+=' Коронка закреплена на искусственном корне.';
+  return [obs,why];
+}
+function renderM1(){
+  const p='m1';
+  const f=M1.placed?M1.month/6:0;
+  const soft=M1.placed?clamp(1-M1.month,0,1):0;
+  $('#'+p+'-ghost').style.opacity=M1.placed?0:1;
+  $('#'+p+'-impl').setAttribute('opacity',M1.placed?1:0);
+  $('#'+p+'-infl').setAttribute('opacity',(0.55*soft).toFixed(2));
+  ['osL','osR'].forEach(k=>$('#'+p+'-'+k).setAttribute('stroke-dasharray',`${(f*100).toFixed(1)} 100`));
+  $('#'+p+'-crown').setAttribute('opacity',M1.crown?1:0);
+  $('#'+p+'-lblcrown').setAttribute('opacity',M1.crown?1:0);
+  $('#'+p+'-lblimpl').setAttribute('opacity',M1.placed?1:0);
+  $('#m1-monthout').textContent=M1.month+' мес';
+  $('#m1-month').setAttribute('aria-valuetext',M1.month+' мес');
+  const x=40+M1.month*560/6;
+  $('#tl-mark').setAttribute('transform',`translate(${x} 0)`);
+  $('#tl-soft').setAttribute('width',M1.placed?Math.round(93*clamp(M1.month/1,0,1)):0);
+  $('#tl-osseo').setAttribute('width',M1.placed?Math.round(560*f):0);
+  const [o,w]=m1Texts();
+  $('#m1-obs').textContent=o; $('#m1-why').textContent=w;
+  $('#m1-place').disabled=!M1.predLocked||M1.placed;
+  $('#m1-month').disabled=!M1.placed;
+  $('#m1-crown-btn').disabled=!M1.placed||M1.crown;
+  $('#m1-hint').textContent=M1.placed?'Двигайте ползунок: шкала 0–6 месяцев.':'Сначала вживите корень, затем двигайте ползунок от 0 до 6 месяцев.';
+  $('#m1-s2').classList.toggle('locked',!M1.predLocked);
+  $('#m1-checks').hidden=M1.maxMonth<3;
+}
+function m1Verdict(){
+  if(M1.pred===null||M1.maxMonth<3) return;
+  const ok=M1.pred===1;
+  const fb=$('#m1-predfb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.textContent=(ok?'✓ Ваш прогноз подтвердился: ':'✗ Ваш прогноз не подтвердился: ')+'на модели мягкие ткани зажили быстро, а срастание с костью (остеоинтеграция) продолжается до 3–6 месяцев.';
+}
+function buildM1Questions(){
+  const box=$('#m1-q'); box.textContent='';
+  M1.qSolved=0;
+  const qs=[
+   {text:'Как называется срастание имплантата с костью?',options:['Санация','Остеоинтеграция','Периодонтит','Синус-лифтинг'],correct:1,
+    hint:'Слово состоит из частей «кость» и «объединение»; именно этот процесс идёт месяцами.',
+    explain:'Остеоинтеграция — длительный этап заживления, после которого имплантат удерживается костью.'},
+   {text:'Что делают, если высоты или ширины кости для имплантата не хватает?',options:['Сразу ставят имплантат поменьше','Сначала делают костную пластику или синус-лифтинг','Увеличивают нагрузку на зуб','Ничего не делают, кость нарастёт сама'],correct:1,
+    hint:'Смотрите условие №1 в разделе 2: кости должно хватать для надёжной фиксации.',
+    explain:'По памятке, при недостатке кости сначала делают костную пластику или синус-лифтинг.'}
+  ];
+  qs.forEach(q=>box.append(Question(q,()=>{M1.qSolved++; if(M1.qSolved===qs.length) setDone(0,true);})));
+}
+$('#m1-predbtn').addEventListener('click',()=>{
+  const sel=document.querySelector('input[name=m1pred]:checked');
+  const fb=$('#m1-predfb');
+  if(!sel){fb.className='fb warn';fb.textContent='Выберите вариант прогноза.';return;}
+  M1.pred=+sel.value; M1.predLocked=true;
+  document.querySelectorAll('input[name=m1pred]').forEach(i=>i.disabled=true);
+  $('#m1-predbtn').disabled=true;
+  fb.className='fb ok'; fb.textContent='Прогноз записан. Проверим его на модели: перейдите к шагу 2.';
+  renderM1();
+});
+$('#m1-place').addEventListener('click',()=>{ if(M1.placed||!M1.predLocked) return; M1.placed=true; M1.month=0; renderM1(); });
+$('#m1-month').addEventListener('input',e=>{
+  if(!M1.placed) return;
+  M1.month=+e.target.value; M1.maxMonth=Math.max(M1.maxMonth,M1.month);
+  renderM1(); m1Verdict();
+});
+$('#m1-crown-btn').addEventListener('click',()=>{ if(!M1.placed) return; M1.crown=true; renderM1(); });
+function resetM1(){
+  Object.assign(M1,{placed:false,month:0,maxMonth:0,crown:false,pred:null,predLocked:false,qSolved:0});
+  document.querySelectorAll('input[name=m1pred]').forEach(i=>{i.checked=false;i.disabled=false;});
+  $('#m1-predbtn').disabled=false;
+  const fb=$('#m1-predfb'); fb.className='fb'; fb.textContent='';
+  $('#m1-month').value=0;
+  buildM1Questions(); setDone(0,false); renderM1();
+}
+$('#m1-reset').addEventListener('click',resetM1);
+
+/* ---------- MODULE 2 ---------- */
+const CONDS=['Состояние кости и десны','Санация полости рта','Общее здоровье','Готовность к уходу и ограничениям'];
+const PATIENTS=[
+ {name:'А',desc:['На снимке видно: высоты кости недостаточно для надёжной фиксации импланта.','Кариес, пульпит, периодонтит и воспаления дёсен вылечены, профессиональный уход проведён.','Хронических заболеваний нет, свёртываемость крови в норме.','Готов соблюдать гигиену и не курить в период приживления.'],
+  truth:[false,true,true,true],decision:'bone',
+  why:'Не выполнено условие №1: кости мало. По памятке сначала делают костную пластику или синус-лифтинг.'},
+ {name:'Б',desc:['Кости достаточно по высоте и ширине, десна здорова.','Есть нелеченый кариес и воспаление дёсен (периодонтит).','Хронических заболеваний нет, свёртываемость в норме.','Готов соблюдать гигиену и ограничения.'],
+  truth:[true,false,true,true],decision:'sanation',
+  why:'Не выполнено условие №2: полость рта не санирована. Сначала нужно вылечить кариес, периодонтит и воспаления дёсен и провести профессиональный уход.'},
+ {name:'В',desc:['Кости достаточно по высоте и ширине, десна здорова.','Полость рта санирована, профессиональный уход проведён.','Диабет в стойкой ремиссии, тяжёлых нарушений свёртываемости крови нет.','Готов соблюдать гигиену, не курить и не употреблять алкоголь на период приживления.'],
+  truth:[true,true,true,true],decision:'ok',
+  why:'Все четыре условия выполнены (хронический диабет — в стойкой ремиссии, как допускает памятка). Имплантацию можно планировать; окончательное решение принимает врач.'},
+ {name:'Г',desc:['Кости достаточно, десна здорова.','Полость рта санирована.','У пациента тяжёлое нарушение свёртываемости крови.','Готов соблюдать гигиену и ограничения.'],
+  truth:[true,true,false,true],decision:'health',
+  why:'Не выполнено условие №3: по памятке не должно быть тяжёлых нарушений свёртываемости крови, а хронические заболевания должны быть в стойкой ремиссии. Решение — за врачами.'},
+ {name:'Д',desc:['Кости достаточно, десна здорова.','Полость рта санирована.','Хронических заболеваний нет.','Курит и не собирается отказываться от курения на период приживления.'],
+  truth:[true,true,true,false],decision:'ready',
+  why:'Не выполнено условие №4: по памятке курение и алкоголь повышают риск отторжения, нужен отказ от вредных привычек хотя бы на период приживления.'}
+];
+const DECISIONS={
+ ok:'Условия выполнены: можно планировать имплантацию',
+ bone:'Сначала костная пластика или синус-лифтинг',
+ sanation:'Сначала санация полости рта: лечение и профессиональный уход',
+ health:'Условие по общему здоровью не выполнено: нужно решение врачей и стойкая ремиссия',
+ ready:'Сначала нужна готовность к уходу: гигиена и отказ от вредных привычек'
+};
+const DEC_ORDER=['sanation','ok','ready','bone','health'];
+const M2={cur:0,solved:new Set(),stage:{}};
+function renderM2(){
+  $('#m2-count').textContent=M2.solved.size;
+  const cs=$('#m2-cases'); cs.textContent='';
+  PATIENTS.forEach((p,i)=>{
+    const b=h('button',{class:'btn sec',type:'button','aria-pressed':String(i===M2.cur),'aria-label':'Пациент '+p.name+(M2.solved.has(i)?' (решён)':'')},p.name+(M2.solved.has(i)?' ✓':''));
+    b.addEventListener('click',()=>{M2.cur=i;renderM2();});
+    cs.append(b);
+  });
+  const p=PATIENTS[M2.cur], i=M2.cur;
+  const box=$('#m2-case'); box.textContent='';
+  box.append(h('h3',{style:'margin-top:0'},'Пациент '+p.name),
+    h('ul',{style:'margin:0 0 8px 18px;padding:0'},p.desc.map((d,k)=>h('li',{},h('b',{},CONDS[k]+': '),d))));
+  if(M2.solved.has(i)){
+    box.append(h('div',{class:'fb ok'},'✓ Решено. '+p.why));
+    return;
+  }
+  box.append(h('h3',{},'Какие условия выполняются?'));
+  const names=CONDS.map((c,k)=>'c'+i+'_'+k);
+  const radios=[];
+  const rowFb=[];
+  CONDS.forEach((c,k)=>{
+    const a=h('input',{type:'radio',name:names[k],value:'1'}), b=h('input',{type:'radio',name:names[k],value:'0'});
+    radios.push([a,b]);
+    const fb=h('div',{class:'fb',role:'status','aria-live':'polite'}); rowFb.push(fb);
+    box.append(h('fieldset',{},h('legend',{},(k+1)+'. '+c),
+      h('label',{class:'opt'},a,h('span',{},'Выполняется')),
+      h('label',{class:'opt'},b,h('span',{},'Не выполняется')),fb));
+  });
+  const chk=h('button',{class:'btn',type:'button'},'Проверить условия');
+  const gen=h('div',{class:'fb',role:'status','aria-live':'polite'});
+  const decArea=h('div',{hidden:true});
+  box.append(h('div',{class:'row'},chk),gen,decArea);
+  chk.addEventListener('click',()=>{
+    let allAns=true, allOk=true;
+    radios.forEach(([a,b],k)=>{
+      const v=a.checked?true:b.checked?false:null;
+      if(v===null){allAns=false;rowFb[k].className='fb warn';rowFb[k].textContent='Выберите ответ.';return;}
+      if(v===p.truth[k]){rowFb[k].className='fb ok';rowFb[k].textContent='✓ Верно.';}
+      else{allOk=false;rowFb[k].className='fb bad';rowFb[k].textContent='✗ Перечитайте описание: «'+p.desc[k]+'» Подумайте, выполняется ли условие.';}
+    });
+    if(!allAns){gen.className='fb warn';gen.textContent='Ответьте по всем четырём условиям.';return;}
+    if(!allOk){gen.className='fb bad';gen.textContent='Не все условия оценены верно. Исправьте отмеченные пункты и проверьте снова.';return;}
+    gen.className='fb ok'; gen.textContent='✓ Все условия оценены верно. Теперь выберите, что делать дальше.';
+    chk.disabled=true; radios.flat().forEach(r=>r.disabled=true);
+    decArea.hidden=false; decArea.textContent='';
+    decArea.append(Question({text:'Что дальше?',options:DEC_ORDER.map(k=>DECISIONS[k]),correct:DEC_ORDER.indexOf(p.decision),
+      hint:'Найдите условие, которое не выполняется (или убедитесь, что выполняются все), и вспомните, что по памятке нужно сделать.',
+      explain:p.why},()=>{M2.solved.add(i);$('#m2-count').textContent=M2.solved.size;
+        if(M2.solved.size===PATIENTS.length) setDone(1,true);
+        const btns=$('#m2-cases').children; btns[i].textContent=p.name+' ✓'; btns[i].setAttribute('aria-label','Пациент '+p.name+' (решён)');
+    }));
+  });
+}
+function resetM2(){ M2.cur=0; M2.solved=new Set(); setDone(1,false); renderM2(); }
+$('#m2-reset').addEventListener('click',resetM2);
+
+/* ---------- MODULE 3 ---------- */
+const POS={lobe:{x:175,y:350,term:'6–8 недель',label:'мочка'},cart:{x:95,y:100,term:'6–12 месяцев',label:'хрящ'}};
+const CONS={
+ infection:{t:'Инфекция',d:'покраснение, боль, отёк, гнойные выделения; в тяжёлых случаях абсцесс или распространение инфекции.'},
+ rejection:{t:'Отторжение / миграция',d:'организм «выталкивает» украшение, ткань вокруг истончается, остаётся заметный рубец.'},
+ scar:{t:'Рубцы',d:'гипертрофические или келоидные рубцы, особенно при инфекции или травме.'},
+ allergy:{t:'Аллергия',d:'реакция на никель и другие металлы — зуд, сыпь, экзема.'},
+ tear:{t:'Травма / разрыв',d:'украшение цепляется за одежду и разрывает ткань, может потребоваться наложение швов.'},
+ blood:{t:'Инфекции, передающиеся через кровь',d:'при нестерильном оборудовании — гепатит B/C, столбняк.'}
+};
+const EVENTS=[
+ {s:'Вечером вы хотите поправить украшение или потрогать прокол.',rule:'Руки — мыть с мылом перед каждым касанием; не трогать без необходимости.',
+  o:[{t:'Помою руки с мылом и трону только если это нужно',ok:true},{t:'Потрогаю, как есть — руки же вроде чистые',ok:false,tag:['infection']},{t:'Покручу украшение, чтобы оно «не прирастало»',ok:false,tag:['scar'],note:'Не крутить украшение — правило памятки.'}]},
+ {s:'Наступило время ухода за проколом.',rule:'Промывание — 2 раза в день физраствором (0,9% NaCl) или хлоргексидином, аккуратно, без спирта и перекиси.',
+  o:[{t:'Промою физраствором (0,9% NaCl) 2 раза в день, аккуратно',ok:true},{t:'Протру спиртом или перекисью — чтобы наверняка убить микробы',ok:false,tag:['infection']},{t:'Ничего не буду делать — само заживёт',ok:false,tag:['infection']}]},
+ {s:'Прокол почти не болит, и вам кажется, что он уже зажил.',rule:'Не крутить и не снимать украшение до полного заживления.',
+  o:[{t:'Оставлю украшение на месте до полного заживления',ok:true},{t:'Сниму украшение «проветрить» и надену потом',ok:false,tag:['infection'],note:'Снятие до полного заживления — нарушение правила памятки; повторная травма и попадание микробов повышают риск осложнений (пояснение).'},{t:'Буду крутить украшение каждый день',ok:false,tag:['scar'],note:'Не крутить — правило памятки.'}]},
+ {s:'Время ложиться спать.',rule:'Спать — на чистой наволочке, по возможности не на стороне прокола.',
+  o:[{t:'Чистая наволочка, сплю на другом боку',ok:true},{t:'Сплю на проколотом ухе на старой наволочке',ok:false,tag:['rejection'],note:'Постоянное давление и грязная ткань раздражают прокол (пояснение).'},{t:'Прижимаю ухо к подушке — так удобнее',ok:false,tag:['rejection']}]},
+ {s:'Друзья зовут в бассейн; перед этим вы приняли душ.',rule:'После душа/бассейна — промокнуть стерильной салфеткой; бассейн и водоёмы — избегать до заживления.',
+  o:[{t:'Промокну стерильной салфеткой, а в бассейн не пойду до заживления',ok:true},{t:'Пойду в бассейн — один раз ничего не случится',ok:false,tag:['infection']},{t:'Оставлю ухо мокрым — само высохнет',ok:false,tag:['infection']}]},
+ {s:'Вы надеваете свитер с узким горлом и капюшоном.',rule:'Защита прокола от механического травмирования.',
+  o:[{t:'Надену медленно и прикрою прокол рукой, чтобы украшение не зацепилось',ok:true},{t:'Быстро стяну свитер через голову',ok:false,tag:['tear']},{t:'Надену капюшон поверх, не глядя',ok:false,tag:['tear']}]},
+ {s:'Друг просит потрогать ваше новое украшение.',rule:'Не трогать без необходимости, не давать другим трогать.',
+  o:[{t:'Вежливо откажусь',ok:true},{t:'Разрешу — он же друг',ok:false,tag:['infection']},{t:'Разрешу, если он быстро протрёт руки салфеткой',ok:false,tag:['infection']}]}
+];
+const M3={started:false,place:null,mat:null,eq:null,pred:null,i:0,tags:new Set(),log:[],picked:false,finished:false};
+function setEar(){
+  const hole=$('#ear-hole');
+  const show=M3.place!==null;
+  $('#ear-t-lobe').style.display=M3.started?'none':(show&&M3.place!=='lobe'?'none':'');
+  $('#ear-t-cart').style.display=M3.started?'none':(show&&M3.place!=='cart'?'none':'');
+  if(!show){hole.setAttribute('opacity',0);}
+  else{
+    const p=POS[M3.place]; hole.setAttribute('transform',`translate(${p.x} ${p.y})`);
+    hole.setAttribute('opacity',M3.started?1:0);
+  }
+  const t=M3.tags;
+  const o=(id,on)=>$('#'+id).setAttribute('opacity',on?1:0);
+  o('fx-halo',t.has('infection')); o('fx-pus',t.has('infection'));
+  o('fx-scar',t.has('scar')); o('fx-rash',t.has('allergy'));
+  o('fx-slit',t.has('tear'));
+  let jx=0,jy=0;
+  if(t.has('rejection')){jx=-6;jy=12;}
+  if(t.has('tear')){jx=8;jy=30;}
+  $('#ear-jewel').style.transform=`translate(${jx}px,${jy}px)`;
+  let cap='Выберите место прокола справа — оно появится на схеме.';
+  if(show&&!M3.started) cap='Выбрано место: '+POS[M3.place].label+'. Нажмите «Начать период заживления».';
+  if(M3.started) cap='Состояние прокола ('+POS[M3.place].label+'): '+(t.size?'есть осложнения — '+[...t].map(k=>CONS[k].t.toLowerCase()).join(', ')+'.':'осложнений нет.');
+  $('#ear-cap').textContent=cap;
+}
+function m3Ready(){
+  M3.pred=document.querySelector('input[name=m3pred]:checked')?.value??null;
+  M3.place=document.querySelector('input[name=m3place]:checked')?.value??null;
+  M3.mat=document.querySelector('input[name=m3mat]:checked')?.value??null;
+  M3.eq=document.querySelector('input[name=m3eq]:checked')?.value??null;
+  $('#m3-start').disabled=!(M3.pred!==null&&M3.place&&M3.mat&&M3.eq);
+  if(!M3.started) setEar();
+}
+document.querySelectorAll('#m3-setup input').forEach(i=>i.addEventListener('change',m3Ready));
+$('#m3-start').addEventListener('click',()=>{
+  if(M3.started) return; m3Ready();
+  if($('#m3-start').disabled) return;
+  M3.started=true; M3.i=0; M3.tags=new Set(); M3.log=[]; M3.picked=false; M3.finished=false;
+  if(M3.mat==='ni') M3.tags.add('allergy');
+  if(M3.eq==='non') M3.tags.add('blood');
+  document.querySelectorAll('#m3-setup input').forEach(i=>i.disabled=true);
+  $('#m3-start').disabled=true;
+  $('#m3-startnote').textContent='Условия выбраны. Теперь проходите ситуации ниже.';
+  $('#m3-play').hidden=false; setEar(); renderM3Event();
+});
+function renderM3Event(){
+  const box=$('#m3-play'); box.textContent='';
+  if(M3.i>=EVENTS.length){ renderM3Result(box); return; }
+  const ev=EVENTS[M3.i];
+  const fb=h('div',{class:'fb',role:'status','aria-live':'polite'});
+  const next=h('button',{class:'btn',type:'button',hidden:true},M3.i===EVENTS.length-1?'Показать итог':'Дальше');
+  const btns=ev.o.map(op=>{
+    const b=h('button',{type:'button'},op.t);
+    b.addEventListener('click',()=>{
+      if(M3.picked) return; M3.picked=true;
+      btns.forEach(x=>x.disabled=true);
+      if(op.ok){b.classList.add('picked-ok');fb.className='fb ok';fb.textContent='✓ Верно. Правило памятки: '+ev.rule;}
+      else{
+        b.classList.add('picked-bad'); (op.tag||[]).forEach(t=>M3.tags.add(t));
+        const names=(op.tag||[]).map(t=>CONS[t].t).join(', ');
+        const good=ev.o.find(x=>x.ok);
+        fb.className='fb bad'; fb.textContent='✗ Так делать не стоит. Правило памятки: '+ev.rule+(op.note?' '+op.note:'')+' Возможное последствие: '+names+'. Лучше: «'+good.t+'».';
+        M3.log.push({s:ev.s,t:op.t,tags:op.tag,rule:ev.rule});
+      }
+      setEar(); next.hidden=false; next.focus();
+    });
+    return b;
+  });
+  next.addEventListener('click',()=>{M3.i++;M3.picked=false;renderM3Event();});
+  box.append(h('h3',{style:'margin-top:0'},'Шаг 2. Ситуация '+(M3.i+1)+' из '+EVENTS.length),
+    h('div',{class:'evt'},h('p',{style:'margin:0'},ev.s),h('div',{class:'opts'},btns),fb,h('div',{class:'row'},next)));
+}
+function renderM3Result(box){
+  M3.finished=true; setDone(2,true);
+  const p=POS[M3.place];
+  const predOk=(M3.pred==='1');
+  const real=[...M3.tags];
+  box.append(h('h3',{style:'margin-top:0'},'Итог: период заживления'));
+  box.append(h('div',{class:'fb '+(predOk?'ok':'bad')},(predOk?'✓ Прогноз верен: ':'✗ Прогноз не подтвердился: ')+'по памятке мочка заживает ~6–8 недель, хрящ ~6–12 месяцев — хрящ дольше.'));
+  box.append(h('p',{},h('b',{},'Ваш прокол ('+p.label+'): '),'ожидаемый срок заживления без осложнений — '+p.term+'.'));
+  if(!real.length){
+    box.append(h('div',{class:'fb ok'},'✓ Осложнений нет: материал, оборудование и уход соответствовали правилам памятки, поэтому заживление на модели идёт по плану.'));
+  } else {
+    box.append(h('div',{class:'fb bad'},'✗ На модели возникли осложнения. Срок заживления может увеличиться, при реальных признаках нужно обратиться к врачу.'));
+    box.append(h('ul',{class:'res'},real.map(k=>h('li',{},h('b',{},CONS[k].t+': '),CONS[k].d,
+      k==='allergy'?' (причина: материал с никелем)':k==='blood'?' (причина: нестерильное оборудование)':''))));
+  }
+  if(M3.log.length){
+    box.append(h('h3',{},'Что можно было сделать иначе'),
+      h('ul',{class:'res'},M3.log.map(l=>h('li',{},'«'+l.t+'» → правило: '+l.rule))));
+  }
+  box.append(h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:resetM3},'Пройти заново')));
+}
+function resetM3(){
+  Object.assign(M3,{started:false,place:null,mat:null,eq:null,pred:null,i:0,tags:new Set(),log:[],picked:false,finished:false});
+  document.querySelectorAll('#m3-setup input').forEach(i=>{i.checked=false;i.disabled=false;});
+  $('#m3-start').disabled=true; $('#m3-play').hidden=true; $('#m3-play').textContent='';
+  $('#m3-startnote').textContent='Сделайте выбор во всех четырёх группах. Небезопасные варианты нужны, чтобы увидеть последствия на модели, а не как совет.';
+  setDone(2,false); setEar();
+}
+$('#m3-reset').addEventListener('click',resetM3);
+
+/* ---------- MODULE 4 ---------- */
+$('#rk-scene').innerHTML=jawSVG('rk');
+const VIOL=[
+ {k:'bone',t:'Мало кости, костную пластику или синус-лифтинг не делали',w:{rej:2,per:0,abs:0,loss:2,pain:1}},
+ {k:'oral',t:'Не вылечены кариес, пульпит, периодонтит, воспаления дёсен',w:{rej:0,per:2,abs:2,loss:1,pain:1}},
+ {k:'health',t:'Хронические заболевания не в стойкой ремиссии или тяжёлое нарушение свёртываемости крови',w:{rej:1,per:1,abs:1,loss:0,pain:0}},
+ {k:'habit',t:'Курение и алкоголь в период приживления',w:{rej:2,per:1,abs:0,loss:1,pain:0}},
+ {k:'hyg',t:'Нет регулярной гигиены полости рта',w:{rej:0,per:2,abs:1,loss:1,pain:1}}
+];
+const OUT=[
+ {k:'rej',t:'Отторжение имплантата',d:'он расшатывается и выпадает, требуется удаление и повторная операция.'},
+ {k:'per',t:'Периимплантит',d:'хроническое воспаление с разрушением кости вокруг имплантата, имплантат теряет опору.'},
+ {k:'abs',t:'Абсцесс и свищ',d:'скопление гноя в десне, отёк, боль, неприятный запах.'},
+ {k:'loss',t:'Потеря костной ткани',d:'дефицит кости для повторной имплантации, может потребоваться костная пластика.'},
+ {k:'pain',t:'Хроническая боль и дискомфорт при жевании',d:''}
+];
+const LEVELS=['не повышен','слегка повышен','повышен','сильно повышен','сильно повышен'];
+const M4={on:new Set(),ever:new Set(),qSolved:0};
+(function(){
+  const t=$('#rk-toggles');
+  VIOL.forEach(v=>{
+    const cb=h('input',{type:'checkbox',value:v.k});
+    cb.addEventListener('change',()=>{ if(cb.checked){M4.on.add(v.k);M4.ever.add(v.k);}else M4.on.delete(v.k); renderM4(); });
+    t.append(h('label',{class:'opt'},cb,h('span',{},v.t)));
+  });
+  const b=$('#rk-bars');
+  OUT.forEach(o=>b.append(h('li',{id:'rk-b-'+o.k},h('div',{},h('b',{},o.t+': '),h('span',{class:'lv'},'не повышен')),h('div',{class:'bar'},h('i',{})))));
+  const l=$('#rk-list');
+  OUT.forEach(o=>l.append(h('li',{},h('b',{},o.t),o.d?' — '+o.d:'')));
+})();
+function scores(){
+  const s={};
+  OUT.forEach(o=>s[o.k]=0);
+  VIOL.forEach(v=>{ if(M4.on.has(v.k)) OUT.forEach(o=>s[o.k]+=v.w[o.k]); });
+  OUT.forEach(o=>s[o.k]=Math.min(4,s[o.k]));
+  return s;
+}
+function renderM4(){
+  const s=scores(), p='rk';
+  OUT.forEach(o=>{
+    const li=$('#rk-b-'+o.k);
+    li.querySelector('.lv').textContent=LEVELS[s[o.k]]+' ('+s[o.k]+' из 4)';
+    li.querySelector('.bar i').style.width=(s[o.k]/4*100)+'%';
+  });
+  const on=M4.on.size>0;
+  $('#'+p+'-impl').setAttribute('opacity',1);
+  $('#'+p+'-ghost').style.opacity=0;
+  ['osL','osR'].forEach(k=>$('#'+p+'-'+k).setAttribute('stroke-dasharray','100 100'));
+  $('#'+p+'-crown').setAttribute('opacity',1);
+  $('#'+p+'-lblcrown').setAttribute('opacity',1);
+  $('#'+p+'-lblimpl').setAttribute('opacity',1);
+  const tilt=s.rej>=2?(s.rej-1)*3:0;
+  $('#'+p+'-impl').style.transform=`rotate(${tilt}deg) translateY(${tilt?3:0}px)`;
+  const loss=Math.max(s.per,s.loss);
+  $('#'+p+'-voids').setAttribute('opacity',loss>=2?Math.min(1,loss/4+0.3).toFixed(2):0);
+  $('#'+p+'-abs').setAttribute('opacity',s.abs>=2?1:0);
+  $('#'+p+'-infl').setAttribute('opacity',s.per>=2?0.35:0);
+  const hi=OUT.filter(o=>s[o.k]>=2).map(o=>o.t.toLowerCase());
+  $('#rk-obs').textContent=!on?'Пока нарушений нет: все риски на низком уровне, имплантат срощен с костью.'
+    : hi.length?'Повышены: '+hi.join('; ')+'. На схеме это видно как '+[tilt?'наклон имплантата':'' ,loss>=2?'тёмные участки потери кости у шейки':'',s.abs>=2?'жёлтый абсцесс':''].filter(Boolean).join(', ')+'.'
+    : 'Риски слегка повышены, но ещё не достигли заметного уровня на схеме.';
+  const enough=M4.ever.size>=2;
+  $('#rk-checks').hidden=!enough; $('#rk-lockmsg').hidden=enough;
+}
+function buildM4Questions(){
+  const box=$('#rk-q'); box.textContent=''; M4.qSolved=0;
+  const qs=[
+   {text:'Что по памятке повышает риск отторжения имплантата?',options:['Курение и алкоголь','Чистка зубов','Профессиональный уход за полостью рта','Костная пластика, проведённая заранее'],correct:0,
+    hint:'Вспомните условие №4 про вредные привычки.',explain:'Курение и алкоголь повышают риск отторжения, поэтому от них отказываются хотя бы на период приживления.'},
+   {text:'Какое последствие означает хроническое воспаление с разрушением кости вокруг имплантата?',options:['Остеоинтеграция','Периимплантит','Санация','Синус-лифтинг'],correct:1,
+    hint:'Приставка «пери-» означает «вокруг».',explain:'Периимплантит — хроническое воспаление вокруг имплантата, из-за которого имплантат теряет опору.'},
+   {text:'Что необходимо сделать, если имплантат отторгся?',options:['Ничего: он закрепится сам','Удалить имплантат и сделать повторную операцию','Продолжить курить, чтобы ускорить приживление','Только промывать физраствором'],correct:1,
+    hint:'В памятке сказано, что имплантат расшатывается и выпадает.',explain:'По памятке при отторжении требуется удаление и повторная операция.'}
+  ];
+  qs.forEach(q=>box.append(Question(q,()=>{M4.qSolved++; if(M4.qSolved===qs.length) setDone(3,true);})));
+}
+function resetM4(){
+  M4.on=new Set(); M4.ever=new Set(); M4.qSolved=0;
+  document.querySelectorAll('#rk-toggles input').forEach(i=>i.checked=false);
+  buildM4Questions(); setDone(3,false); renderM4();
+}
+$('#rk-reset').addEventListener('click',resetM4);
+
+/* ---------- QUIZ ---------- */
+const QZ=[
+ {text:'Что такое имплантация зуба?',options:['Отбеливание эмали','Установка искусственного корня в кость челюсти с коронкой или протезом на нём','Лечение кариеса пломбой','Удаление зубного камня'],correct:1,hint:'Речь о восстановлении утраченного зуба искусственным корнем.',explain:'Имплантация — восстановление утраченного зуба искусственным корнем, на котором фиксируют коронку или протез.'},
+ {text:'Из какого материала чаще всего делают искусственный корень?',options:['Из никелевого сплава','Из пластилина','Из титана','Из стекла'],correct:2,hint:'В памятке назван «штифт» из определённого металла.',explain:'Чаще всего используют титановый штифт.'},
+ {text:'Из каких двух этапов состоит заживление после имплантации?',options:['Заживление мягких тканей и остеоинтеграция','Промывание и шлифовка','Периодонтит и абсцесс','Санация и отбеливание'],correct:0,hint:'Один этап связан с десной, другой — с костью.',explain:'Сначала быстро заживают мягкие ткани, затем длительно идёт остеоинтеграция.'},
+ {text:'Какие общие сроки заживления после имплантации указаны в памятке?',options:['1–2 дня','6–8 недель','3–6 месяцев','Не меньше 5 лет'],correct:2,hint:'Эти сроки мы отмечали на шкале в разделе 1.',explain:'Общие сроки обычно составляют от 3 до 6 месяцев. Срок 6–8 недель относится к мочке уха.'},
+ {text:'Чем промывают свежий прокол согласно памятке?',options:['Спиртом','Перекисью водорода','Физраствором (0,9% NaCl) или хлоргексидином, 2 раза в день','Не промывают'],correct:2,hint:'Памятка прямо исключает два привычных антисептика.',explain:'Промывают 2 раза в день физраствором или хлоргексидином, аккуратно, без спирта и перекиси.'},
+ {text:'Какие сроки заживления указаны в памятке для прокола?',options:['Мочка ~6–8 недель, хрящ ~6–12 месяцев','Мочка ~6–12 месяцев, хрящ ~6–8 недель','Мочка и хрящ — по 2 недели','Мочка ~3–6 месяцев, хрящ ~1 год'],correct:0,hint:'Хрящ заживает дольше мочки.',explain:'Мочка ~6–8 недель, хрящ ~6–12 месяцев.'},
+ {text:'Какое оборудование при проколе связано с риском гепатита B/C и столбняка?',options:['Нестерильное','Биосовместимое','Хирургическое','Любое, если оно новое'],correct:0,hint:'Подумайте, как инфекции передаются через кровь.',explain:'При нестерильном оборудовании возможны инфекции, передающиеся через кровь: гепатит B/C, столбняк.'},
+ {text:'Через несколько дней после прокола ухо покраснело, опухло, болит, есть гнойные выделения. Что это?',options:['Признаки инфекции','Нормальный результат остеоинтеграции','Признаки аллергии на никель','Признаки рубца'],correct:0,hint:'Сравните с описанием в памятке: покраснение, боль, отёк, гной.',explain:'Это признаки инфекции. При таких признаках нужно обратиться к врачу (пояснение). Аллергия проявляется зудом, сыпью, экземой.'},
+ {text:'После украшения из дешёвого сплава вокруг прокола появились зуд и сыпь. Что вероятнее?',options:['Аллергия на никель или другие металлы','Периимплантит','Остеоинтеграция','Синус-лифтинг'],correct:0,hint:'Какое последствие памятка связывает с металлами?',explain:'Зуд, сыпь, экзема — признаки аллергии на никель и другие металлы; поэтому нужны биосовместимые материалы.'},
+ {text:'Что общего в условиях успешной имплантации и безопасного пирсинга?',options:['Не нужны ни гигиена, ни подготовка','Важны условия и гигиена; нарушения повышают риск осложнений','Всё решает только материал','Заживление всегда занимает ровно 2 недели'],correct:1,hint:'Вспомните, что в обеих памятках перечислены последствия при несоблюдении правил.',explain:'В обоих случаях результат зависит от условий и гигиены; их нарушение повышает риск осложнений.'}
+];
+const CONCL=[
+ 'Если соблюдать условия и правила ухода, риск осложнений ниже; при их нарушении растёт риск инфекции, отторжения и других последствий.',
+ 'Правила нужны только для красоты и не влияют на заживление.',
+ 'Заживление всегда одинаково по срокам, поэтому ухаживать за проколом и имплантом необязательно.'
+];
+const QS={i:0,first:0,finalSolved:false};
+function renderQuiz(){
+  const box=$('#qz-box'); box.textContent='';
+  $('#qz-prog').textContent=QS.i<QZ.length?'Вопрос '+(QS.i+1)+' из '+QZ.length+' · верно с первой попытки: '+QS.first:'';
+  $('#qz-final').hidden=QS.i<QZ.length;
+  if(QS.i>=QZ.length){ renderFinal(); return; }
+  const q=QZ[QS.i];
+  const next=h('button',{class:'btn',type:'button',hidden:true},QS.i===QZ.length-1?'К выводу':'Следующий вопрос');
+  box.append(Question(q,(first)=>{ if(first)QS.first++; next.hidden=false; next.focus(); $('#qz-prog').textContent='Вопрос '+(QS.i+1)+' из '+QZ.length+' · верно с первой попытки: '+QS.first;}),h('div',{class:'row'},next));
+  next.addEventListener('click',()=>{QS.i++;renderQuiz();});
+}
+function renderFinal(){
+  const f=$('#qz-final'); f.textContent='';
+  f.append(h('h3',{},'Результат: '+QS.first+' из '+QZ.length+' ответов верно с первой попытки'),
+    h('p',{class:'note'},'Счёт показывает только первые попытки в этом квизе и не измеряет полностью понимание темы.'));
+  f.append(Question({text:'Итоговый вывод: какое утверждение лучше всего подводит итог урока?',options:CONCL,correct:0,
+    hint:'Выберите утверждение, которое согласуется с последствиями из обеих памяток.',
+    explain:'Заживление зависит от условий до вмешательства и от гигиены после него; нарушения повышают риск осложнений.'},()=>{QS.finalSolved=true;setDone(4,true);}));
+}
+function resetQuiz(){ Object.assign(QS,{i:0,first:0,finalSolved:false}); setDone(4,false); renderQuiz(); }
+$('#qz-reset').addEventListener('click',resetQuiz);
+
+/* ---------- RESULTS ---------- */
+function renderResults(){
+  const b=$('#res-box'); b.textContent='';
+  const names=['1. Имплантация (модель и вопросы)','2. Условия: 5 пациентов','3. Пирсинг: 7 ситуаций','4. Риски имплантации','5. Квиз и вывод'];
+  b.append(h('table',{class:'tbl'},h('tbody',{},names.map((n,i)=>h('tr',{},h('td',{},n),h('td',{},done[i]?'✓ выполнено':'не выполнено'))))));
+  const all=done.every(Boolean);
+  b.append(h('p',{},all?'Все разделы пройдены.':'Пройдено разделов: '+done.filter(Boolean).length+' из 5.'));
+  b.append(h('p',{class:'note'},'«Выполнено» означает, что вы дали верные ответы на вопросы раздела или прошли сценарий до конца — а не просто открыли вкладку.'));
+  b.append(h('h3',{},'Главные выводы из памяток'),
+    h('ul',{},[
+      'Имплантация: искусственный корень (чаще титановый штифт) вживляют в кость и фиксируют на нём коронку или протез.',
+      'Условия: достаточно кости, санация полости рта, общее здоровье в стойкой ремиссии, готовность к уходу и отказ от курения и алкоголя на период приживления.',
+      'Заживление: быстрое заживление мягких тканей и длительная остеоинтеграция; общие сроки 3–6 месяцев.',
+      'Пирсинг: биосовместимые материалы, гигиена, защита от травм; мочка ~6–8 недель, хрящ ~6–12 месяцев.',
+      'Нарушения повышают риск инфекции, отторжения, рубцов, аллергии, травм и осложнений, включая инфекции через кровь при нестерильном оборудовании.'
+    ].map(t=>h('li',{},t))));
+  b.append(h('p',{},h('b',{},'Квиз: '),QS.i>=QZ.length?QS.first+' из '+QZ.length+' верно с первой попытки.':'ещё не завершён.'));
+  b.append(h('div',{class:'row'},h('button',{class:'btn',type:'button',onclick:resetAll},'Сбросить всё и начать заново')));
+}
+
+/* ---------- reset all ---------- */
+function resetAll(){
+  resetM1(); resetM2(); resetM3(); resetM4(); resetQuiz();
+  showTab(0); window.scrollTo(0,0);
+}
+$('#reset-all').addEventListener('click',resetAll);
+
+/* ---------- init ---------- */
+buildM1Questions(); renderM1(); renderM2(); setEar(); buildM4Questions(); renderM4(); renderQuiz();
+showTab(0);
+</script>
+</body>
+</html>
